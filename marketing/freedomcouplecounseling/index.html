@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freedom Couple Counselling — Marketing Campaign Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── EXACT FCC BRAND COLOURS extracted from live site CSS ── */
+    :root {
+      --cream:      #F4EBD7;   /* rgba(244,235,215,1) — nav, page bg, about */
+      --peach:      #E8B788;   /* rgba(232,183,136,1) — headline / hero section */
+      --gold:       #B37D00;   /* rgba(179,125,0,1)  — buttons, footer, gold accents */
+      --gold-strip: #D1B147;   /* rgba(209,177,71,1)  — scrolling banner accent */
+      --mauve:      #CCAED0;   /* rgba(204,174,208,1) — services / social section */
+      --mauve-lt:   #DDCBE6;   /* rgba(221,203,230,1) — lighter mauve accent */
+      --offwhite:   #FFFFF8;   /* rgba(255,255,248,1) — button text, off-white bg */
+      --charcoal:   #131313;   /* rgba(19,19,19,1)    — body text */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); font-family: 'Lato', sans-serif; color: var(--charcoal); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--cream);
+      border-bottom: 1px solid rgba(179,125,0,0.15);
+      padding: 0 48px; display: flex; align-items: center;
+      justify-content: space-between; height: 72px;
+    }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo img { height: 56px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: var(--charcoal);
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold) !important; color: var(--offwhite) !important;
+      padding: 10px 22px; border-radius: 30px;
+      font-size: 11px !important; font-weight: 700 !important;
+      text-transform: uppercase !important; letter-spacing: 0.1em !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.85 !important; }
+
+    /* ── HERO — peach/amber tone matching headline section ── */
+    .hero {
+      background: var(--peach);
+      color: var(--offwhite); text-align: center;
+      padding: 110px 40px 90px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(100, 50, 0, 0.35);
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 24px; padding: 8px 24px;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      margin-bottom: 36px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-style: italic; margin-bottom: 20px;
+      line-height: 1.12; font-weight: 400;
+    }
+    .hero p {
+      font-size: 12px; letter-spacing: 0.16em;
+      text-transform: uppercase; opacity: 0.9;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 18px;
+      opacity: 0.85; margin-top: 16px;
+    }
+    .hero-btn {
+      display: inline-block; margin-top: 36px;
+      padding: 14px 32px; border-radius: 30px;
+      background: var(--gold); color: var(--offwhite);
+      text-decoration: none; font-size: 11px;
+      font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.12em; transition: opacity 0.2s;
+    }
+    .hero-btn:hover { opacity: 0.85; }
+
+    /* ── SECTIONS ── */
+    .section      { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+    .bg-cream     { background: var(--cream); }
+    .bg-mauve     { background: var(--mauve); }
+    .padded       { padding: 80px 40px; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px; font-style: italic;
+      color: var(--gold); margin-bottom: 8px; font-weight: 400;
+    }
+    .section-title-white {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px; font-style: italic;
+      color: var(--offwhite); margin-bottom: 8px; font-weight: 400;
+    }
+    .section-subtitle       { color: #777; margin-bottom: 44px; font-size: 15px; }
+    .section-subtitle-white { color: rgba(255,255,248,0.85); margin-bottom: 44px; font-size: 15px; }
+
+    /* ── CARDS ── */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--offwhite); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(0,0,0,0.13); }
+
+    .card-thumb {
+      height: 190px; display: flex;
+      align-items: center; justify-content: center; font-size: 48px;
+    }
+    .thumb-gold  { background: linear-gradient(135deg, #7B4A00, #B37D00); }
+    .thumb-peach { background: linear-gradient(135deg, #C47820, #E8B788); }
+    .thumb-mauve { background: linear-gradient(135deg, #8B5A8B, #CCAED0); }
+    .thumb-cream { background: linear-gradient(135deg, #C8A870, #E8D4A8); }
+
+    .card-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+    .card-label {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: #C4714A; margin-bottom: 8px;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; color: var(--gold);
+      margin-bottom: 10px; font-weight: 400;
+    }
+    .card-desc {
+      font-size: 13.5px; color: #555;
+      line-height: 1.7; margin-bottom: 22px; flex: 1;
+    }
+    .btn {
+      display: inline-block; padding: 11px 26px;
+      border-radius: 30px; background: var(--gold);
+      color: var(--offwhite); text-decoration: none;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      transition: opacity 0.2s; align-self: flex-start;
+    }
+    .btn:hover { opacity: 0.85; }
+
+    /* ── QUOTE ── */
+    blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-style: italic;
+      color: var(--gold); border-left: 3px solid #C4714A;
+      padding-left: 24px; margin: 52px 0; line-height: 1.7;
+      max-width: 740px;
+    }
+
+    /* ── BRAND SWATCHES ── */
+    .palette-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
+    .swatch { border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 116px; }
+    .swatch-color { height: 72px; }
+    .swatch-name { padding: 8px 10px 2px; background: var(--offwhite); font-size: 11px; font-weight: 700; }
+    .swatch-hex  { padding: 0 10px 8px; background: var(--offwhite); font-size: 10px; color: #999; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gold); color: var(--offwhite);
+      padding: 52px 48px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 32px;
+    }
+    .footer-contact p { font-size: 13px; opacity: 0.85; line-height: 2; }
+    .footer-contact strong { opacity: 1; font-size: 14px; display: block; margin-bottom: 4px; }
+    .footer-cta {
+      display: inline-block; padding: 14px 30px;
+      border: 2px solid var(--offwhite); border-radius: 30px;
+      color: var(--offwhite); text-decoration: none;
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      white-space: nowrap; transition: background 0.2s, color 0.2s;
+    }
+    .footer-cta:hover { background: var(--offwhite); color: var(--gold); }
+    .footer-right { text-align: right; }
+    .footer-right p {
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      opacity: 0.8; line-height: 2.4;
+    }
+    .footer-submark { margin-top: 12px; text-align: right; }
+    .footer-submark img { height: 64px; width: auto; opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a class="nav-logo" href="https://www.freedomcouplecounselling.com" target="_blank">
+      <img
+        src="//static.showit.co/400/t6v6SWjZ3RL-qNDvah52ng/shared/freedom_couple_counselling_logo_master_rgb_transparent_bg.png"
+        alt="Freedom Couple Counselling"
+      />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#ads">Ads</a></li>
+      <li><a href="#social">Social</a></li>
+      <li><a href="#email">Email</a></li>
+      <li><a href="#print">Print</a></li>
+      <li><a href="#brand">Brand</a></li>
+      <li><a href="https://www.freedomcouplecounselling.com" class="nav-cta" target="_blank">Book a Session</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Marketing Campaign Showcase</div>
+      <h1>Real Help for When<br>Love Feels Hard</h1>
+      <p>Melbourne Couples Counselling · Essendon North, Carlton &amp; Online</p>
+      <div class="hero-sub">Jill Dzadey · As heard on Triple J &amp; ABC · 12+ years experience</div>
+      <a href="https://www.freedomcouplecounselling.com" class="hero-btn" target="_blank">Book a Session</a>
+    </div>
+  </div>
+
+  <!-- ── ADS ── -->
+  <div class="bg-cream">
+    <section class="section" id="ads">
+      <div class="section-title">Paid Advertising</div>
+      <div class="section-subtitle">Facebook &amp; Instagram ad variations — ready for Meta Ads Manager</div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-thumb thumb-gold">📢</div>
+          <div class="card-body">
+            <div class="card-label">Paid Social</div>
+            <div class="card-title">Facebook &amp; Instagram Ad Mockups</div>
+            <div class="card-desc">6 ad variations — awareness, reluctant partner, intercultural, Christian, and conversion — across square and story formats.</div>
+            <a href="ads/facebook-ad-mockups.html" class="btn">View Ads →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── SOCIAL ── -->
+  <div class="bg-mauve padded" id="social">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-title-white">Social Media</div>
+      <div class="section-subtitle-white">Organic content for Instagram and copy decks for all platforms</div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-thumb thumb-peach">📸</div>
+          <div class="card-body">
+            <div class="card-label">Instagram</div>
+            <div class="card-title">Feed Posts</div>
+            <div class="card-desc">5 post mockups with captions and hashtag sets across key themes including perimenopause, trust, and communication.</div>
+            <a href="social-media/instagram-posts.html" class="btn">View Posts →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb thumb-mauve">📱</div>
+          <div class="card-body">
+            <div class="card-label">Instagram</div>
+            <div class="card-title">Stories</div>
+            <div class="card-desc">Vertical story mockups with poll stickers, CTAs, and countdown elements designed for high engagement.</div>
+            <a href="social-media/instagram-stories.html" class="btn">View Stories →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb thumb-gold">✍️</div>
+          <div class="card-body">
+            <div class="card-label">Copy Deck</div>
+            <div class="card-title">Facebook &amp; LinkedIn Ads</div>
+            <div class="card-desc">Paste-ready ad copy across 3 audience segments and 2 objectives — awareness and conversion.</div>
+            <a href="social-media/facebook-linkedin-ads.html" class="btn">View Copy →</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb thumb-cream">🧵</div>
+          <div class="card-body">
+            <div class="card-label">Copy Deck</div>
+            <div class="card-title">Twitter / X Thread</div>
+            <div class="card-desc">Destigmatisation thread built on the "Why is nobody talking about couples therapy?" angle.</div>
+            <a href="social-media/twitter-x-thread.html" class="btn">View Thread →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EMAIL ── -->
+  <div class="bg-cream">
+    <section class="section" id="email">
+      <div class="section-title">Email Campaign</div>
+      <div class="section-subtitle">HTML email — ready for Mailchimp, Klaviyo, or any ESP</div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-thumb thumb-peach">✉️</div>
+          <div class="card-body">
+            <div class="card-label">Email</div>
+            <div class="card-title">New Client Welcome Campaign</div>
+            <div class="card-desc">600px inbox-safe HTML email introducing Jill, her approach, and how to book a session.</div>
+            <a href="email/email-campaign.html" class="btn">View Email →</a>
+          </div>
+        </div>
+      </div>
+      <blockquote>"Every couple deserves a fulfilling, connected, and thriving relationship." — Jill Dzadey</blockquote>
+    </section>
+  </div>
+
+  <!-- ── PRINT ── -->
+  <div style="background:rgba(221,203,230,0.5); padding:80px 40px;" id="print">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-title">Print</div>
+      <div class="section-subtitle" style="color:#666;">Print-ready assets for clinics, community boards, and events</div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-thumb thumb-gold">🖨️</div>
+          <div class="card-body">
+            <div class="card-label">Print</div>
+            <div class="card-title">A4 Practice Flyer</div>
+            <div class="card-desc">Clean A4 flyer for display in GP clinics, community centres, and workplaces. Export as PDF directly from browser.</div>
+            <a href="print/event-poster.html" class="btn">View Flyer →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BRAND ── -->
+  <div class="bg-cream">
+    <section class="section" id="brand">
+      <div class="section-title">Brand Palette</div>
+      <div class="section-subtitle">Reference swatches extracted from the live freedomcouplecounselling.com CSS</div>
+      <div class="palette-row">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#B37D00;"></div>
+          <div class="swatch-name">Brand Gold</div>
+          <div class="swatch-hex">#B37D00</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#D1B147;"></div>
+          <div class="swatch-name">Gold Strip</div>
+          <div class="swatch-hex">#D1B147</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F4EBD7;border:1px solid #ddd;"></div>
+          <div class="swatch-name">Cream</div>
+          <div class="swatch-hex">#F4EBD7</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#E8B788;"></div>
+          <div class="swatch-name">Warm Peach</div>
+          <div class="swatch-hex">#E8B788</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#CCAED0;"></div>
+          <div class="swatch-name">Mauve</div>
+          <div class="swatch-hex">#CCAED0</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#DDCBE6;"></div>
+          <div class="swatch-name">Light Mauve</div>
+          <div class="swatch-hex">#DDCBE6</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#131313;"></div>
+          <div class="swatch-name">Charcoal</div>
+          <div class="swatch-hex">#131313</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-contact">
+      <strong>Freedom Couple Counselling</strong>
+      <p>Jill Dzadey</p>
+      <p>+61 411 035 052</p>
+      <p>info@freedomcouplecounselling.com</p>
+    </div>
+    <a href="https://www.freedomcouplecounselling.com" class="footer-cta" target="_blank">Book a Session</a>
+    <div class="footer-right">
+      <p>What We Offer</p>
+      <p>About Jill</p>
+      <p>Media</p>
+      <p>Contact</p>
+      <div class="footer-submark">
+        <img
+          src="//static.showit.co/200/XiiEU6oPX8HhrerWSBvdGw/shared/freedom_couple_counselling_logo_submark_rgb_reversed_and_amethyst_transparent_bg.png"
+          alt="FCC submark"
+        />
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
